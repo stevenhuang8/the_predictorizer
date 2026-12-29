@@ -167,7 +167,7 @@ def test_upsert_reports_inserts_updates_and_unchanged(migrated: Connection) -> N
     assert (result.inserted, result.updated, result.unchanged) == (0, 1, 1)
     assert count(migrated, "SELECT count(*) FROM retrieval_documents") == 4
     with pytest.raises(ValueError, match="naive"):
-        upsert_documents(migrated, [doc("x", "y", datetime(2024, 1, 1))])  # noqa: DTZ001
+        upsert_documents(migrated, [doc("x", "y", datetime(2024, 1, 1))])
 
 
 def test_retrieval_is_point_in_time(migrated: Connection) -> None:
